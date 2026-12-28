@@ -41,7 +41,7 @@ export default function MessListScreen({ messes }) {
             title={m.name}
             subtitle={m.distanceM + ' m from college · ' + mealsText(m)}
             price={'₹' + m.monthlyPrice + ' / month'}
-            photo={null}
+            photo={m.photo}
             badges={[
               { text: m.type, kind: 'green' },
               isOpenNow(m) ? { text: 'Open now', kind: 'green' } : { text: 'Closed', kind: 'amber' },

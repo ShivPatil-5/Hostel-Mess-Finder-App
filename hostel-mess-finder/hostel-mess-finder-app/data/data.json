@@ -7,7 +7,7 @@
       "nearestMessM": 145,
       "nearestMessName": "Annapurna Mess",
       "phone": "9876543210",
-      "photo": "",
+      "photo": "hostel1",
       "rent": 5500,
       "rooms": [
         {
@@ -37,7 +37,7 @@
       "nearestMessM": 356,
       "nearestMessName": "Annapurna Mess",
       "phone": "9876543211",
-      "photo": "",
+      "photo": "hostel2",
       "rent": 6200,
       "rooms": [],
       "rules": [
@@ -56,7 +56,7 @@
       "nearestMessM": 85,
       "nearestMessName": "Maa Kitchen",
       "phone": "9876543212",
-      "photo": "",
+      "photo": "hostel3",
       "rent": 4800,
       "rooms": [],
       "rules": ["Gate closes at 11 PM", "Deposit Rs 2000"],
@@ -71,7 +71,7 @@
       "nearestMessM": 863,
       "nearestMessName": "Shiv Bhojanalaya",
       "phone": "9876543213",
-      "photo": "",
+      "photo": "hostel4",
       "rent": 5000,
       "rooms": [
         {
@@ -101,7 +101,8 @@
       "lunchStart": 12,
       "monthlyPrice": 2800,
       "name": "Annapurna Mess",
-      "type": "Veg"
+      "type": "Veg",
+      "photo": "mess1"
     },
     {
       "dinnerEnd": 21,
@@ -112,7 +113,8 @@
       "lunchStart": 12,
       "monthlyPrice": 3200,
       "name": "Tasty Tiffin",
-      "type": "Both"
+      "type": "Both",
+      "photo": "mess2"
     },
     {
       "dinnerEnd": 22,
@@ -123,7 +125,8 @@
       "lunchStart": 0,
       "monthlyPrice": 2500,
       "name": "Shiv Bhojanalaya",
-      "type": "Veg"
+      "type": "Veg",
+      "photo": "mess3"
     },
     {
       "dinnerEnd": 22,
@@ -134,7 +137,8 @@
       "lunchStart": 12,
       "monthlyPrice": 3000,
       "name": "Maa Kitchen",
-      "type": "Both"
+      "type": "Both",
+      "photo": "mess4"
     }
   ]
 }

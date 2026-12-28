@@ -1,0 +1,102 @@
+
+name: Build Hostel & Mess Finder APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "hostel-mess-finder/app/**"
+      - ".github/workflows/build-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-apk:
+    name: Build installable Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Create temporary Expo project
+        run: npx --yes create-expo-app@latest apk-build-temp --template blank --yes
+
+      - name: Copy application files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SOURCE="hostel-mess-finder/app"
+          TARGET="apk-build-temp"
+
+          test -f "$SOURCE/App.js"
+          test -d "$SOURCE/src"
+          test -f "$SOURCE/data/data.json"
+
+          cp "$SOURCE/App.js" "$TARGET/App.js"
+
+          rm -rf "$TARGET/src" "$TARGET/data"
+
+          cp -R "$SOURCE/src" "$TARGET/src"
+          cp -R "$SOURCE/data" "$TARGET/data"
+
+          if [ -d "$SOURCE/assets/photos" ]; then
+            mkdir -p "$TARGET/assets/photos"
+            cp -R "$SOURCE/assets/photos/." "$TARGET/assets/photos/"
+          fi
+
+      - name: Configure Expo
+        working-directory: apk-build-temp
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const config = JSON.parse(fs.readFileSync('app.json', 'utf8'));
+
+          config.expo = config.expo || {};
+          config.expo.name = 'Hostel & Mess Finder';
+          config.expo.slug = 'hostel-mess-finder';
+          config.expo.android = {
+            ...(config.expo.android || {}),
+            package: 'com.shivpatil.hostelmessfinder'
+          };
+
+          fs.writeFileSync('app.json', JSON.stringify(config, null, 2));
+          NODE
+
+      - name: Install dependencies
+        working-directory: apk-build-temp
+        run: npm install
+
+      - name: Generate Android project
+        working-directory: apk-build-temp
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build Release APK with bundled JavaScript
+        working-directory: apk-build-temp/android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease --no-daemon
+
+      - name: Upload standalone APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: hostel-mess-finder-apk
+          path: apk-build-temp/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
